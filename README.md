@@ -1,3 +1,127 @@
+<p align="center">
+  <img src="docs/banner.svg" alt="Peukan Pidie - Kelompok 4 DEVORA" width="100%">
+</p>
+
+<p align="center">
+  <a href="https://peukanpidie.free.je"><b>🌐 peukanpidie.free.je</b></a>
+</p>
+
+<p align="center">
+  <img src="https://img.shields.io/badge/Laravel-12-FF2D20?logo=laravel&logoColor=white" alt="Laravel 12">
+  <img src="https://img.shields.io/badge/PHP-8.2+-777BB4?logo=php&logoColor=white" alt="PHP 8.2+">
+  <img src="https://img.shields.io/badge/Tailwind_CSS-4-06B6D4?logo=tailwindcss&logoColor=white" alt="Tailwind CSS 4">
+  <img src="https://img.shields.io/badge/Vite-7-646CFF?logo=vite&logoColor=white" alt="Vite 7">
+  <img src="https://img.shields.io/badge/MySQL-4479A1?logo=mysql&logoColor=white" alt="MySQL">
+</p>
+
+## Tentang Proyek
+
+**Peukan Pidie** adalah website pasar daring yang mempertemukan lapak UMKM di Kabupaten Pidie dengan pembeli. Pengunjung bisa menjelajahi hasil bumi, kopi, camilan tradisional, dan kuliner khas Pidie, lalu memesan langsung dari lapak yang diinginkan.
+
+> *Peukan* berarti "pasar" dalam bahasa Aceh.
+
+## Tim — Kelompok 4 · DEVORA
+
+| No | Nama |
+|----|------|
+| 1 | Hayatun Nufus |
+| 2 | [Misbahun Nura](https://github.com/misbahunnura) |
+
+## Fitur
+
+**Pengunjung dan pembeli**
+- Beranda dengan kategori dan produk unggulan
+- Katalog produk dengan pencarian dan filter kategori
+- Halaman detail produk dan halaman profil lapak (lengkap dengan cerita lapak)
+- Keranjang belanja
+- Daftar dan masuk akun
+- Favorit produk
+- Ulasan dan rating produk
+- Checkout, riwayat pesanan, dan pembatalan pesanan
+- Profil: ubah data akun dan kata sandi
+
+**Admin** (`/admin`)
+- Dasbor ringkasan
+- Kelola produk, lapak, dan kategori (termasuk unggah gambar)
+- Kelola pesanan dan ubah status pesanan
+- Atur tampilan beranda
+
+## Teknologi
+
+| Bagian | Yang dipakai |
+|--------|--------------|
+| Backend | Laravel 12, PHP 8.2+ |
+| Frontend | Blade, Tailwind CSS 4, Vite 7 |
+| Database | MySQL |
+
+## Rancangan Database (ERD)
+
+Diagram ERD dengan notasi Chen: persegi untuk entitas, oval untuk atribut, belah ketupat untuk relasi.
+
+<p align="center">
+  <img src="docs/erd-chen-peukan-pidie.png" alt="ERD Peukan Pidie" width="100%">
+</p>
+
+File yang bisa diedit di [draw.io](https://app.diagrams.net): [`docs/erd-chen-peukan-pidie.drawio`](docs/erd-chen-peukan-pidie.drawio)
+
+## Cara Menjalankan di Komputer
+
+Syarat: PHP 8.2+, Composer, Node.js, dan MySQL (bisa lewat XAMPP).
+
+```bash
+# 1. Unduh proyek
+git clone https://github.com/misbahunnura/peukan-aceh.git
+cd peukan-aceh
+
+# 2. Pasang dependensi
+composer install
+npm install
+
+# 3. Siapkan file .env
+cp .env.example .env        # di Windows CMD: copy .env.example .env
+php artisan key:generate
+```
+
+Buat database kosong bernama `peukan_aceh` di phpMyAdmin. Lalu buka `.env` dan isi akun admin yang kamu inginkan:
+
+```env
+ADMIN_EMAIL=emailmu@contoh.com
+ADMIN_PASSWORD=sandi-yang-kuat
+```
+
+Lanjutkan:
+
+```bash
+# 4. Buat tabel dan isi data contoh
+php artisan migrate --seed
+php artisan storage:link
+
+# 5. Build tampilan lalu jalankan
+npm run build
+php artisan serve
+```
+
+Buka `http://127.0.0.1:8000`. Halaman admin ada di `/admin` setelah masuk dengan akun admin tadi.
+
+> ⚠️ Jangan upload file `.env` ke GitHub. File itu sudah masuk `.gitignore`.
+
+## Struktur Singkat
+
+```
+app/Http/Controllers/   Controller halaman publik dan admin
+app/Models/             Model Eloquent (User, Product, Stall, Order, dst.)
+database/migrations/    Struktur tabel
+database/seeders/       Data contoh dan akun admin
+resources/views/        Tampilan Blade
+routes/web.php          Daftar rute
+docs/                   Banner dan ERD
+```
+
+---
+
+<p align="center">Dibuat oleh <b>Kelompok 4 · DEVORA</b></p>
+
+
 <p align="center"><a href="https://laravel.com" target="_blank"><img src="https://raw.githubusercontent.com/laravel/art/master/logo-lockup/5%20SVG/2%20CMYK/1%20Full%20Color/laravel-logolockup-cmyk-red.svg" width="400" alt="Laravel Logo"></a></p>
 
 <p align="center">
